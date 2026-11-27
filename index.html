@@ -4,42 +4,49 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dotty</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:#fff;font-family:Arial,sans-serif}
-#world{position:relative;width:100vw;height:100vh;background:#000}
-#dot{position:absolute;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);border-radius:50%;background:#f22;box-shadow:0 0 10px #f22,0 0 30px #f22,0 0 60px #f224;z-index:10}
-.thinking{
-  animation:glitchPulse .18s infinite steps(2),glitchFlash .32s infinite steps(2);
+*{box-sizing:border-box}
+html,body{
+  margin:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:#fff;
+  color:#222;
+  font-family:Arial,sans-serif;
 }
-@keyframes glitchFlash{
-  0%{
-    background:#f22;
-    box-shadow:0 0 10px #f22,0 0 30px #f22,0 0 60px #f224;
-  }
-
-  35%{
-    background:#28f;
-    box-shadow:0 0 5px #28f,0 0 20px #28f,0 0 70px #28f;
-  }
-
-  55%{
-    background:#f22;
-    box-shadow:0 0 20px #f22,0 0 45px #f22,0 0 80px #f224;
-  }
-
-  75%{
-    opacity:.25;
-  }
-
-  80%{
-    opacity:1;
-  }
-
-  100%{
-    background:#28f;
-  }
+#world{
+  position:relative;
+  width:100vw;
+  height:100vh;
+  background:#fff;
+}
+#dot{
+  position:absolute;
+  left:50%;
+  top:50%;
+  font-size:30px;
+  transform:translate(-50%,-50%);
+  z-index:10;
+  background:transparent;
+  box-shadow:none;
+  width:auto;
+  height:auto;
+}
+.thinking{
+  animation:glitchPulse .18s infinite steps(2);
 }
 
 @keyframes glitchPulse{
+  0%{
+    transform:translate(-50%,-50%) scale(1);
+  }
+  50%{
+    transform:translate(-50%,-50%) scale(1.2) rotate(-8deg);
+  }
+  100%{
+    transform:translate(-50%,-50%) scale(.9) rotate(8deg);
+  }
+}
   0%{
     transform:translate(-50%,-50%) scale(1);
   }
@@ -67,9 +74,27 @@
 #answer{position:absolute;left:50%;top:50%;max-width:min(650px,65vw);font-size:clamp(17px,1.5vw,24px);line-height:1.55;opacity:0;pointer-events:none;z-index:8;text-shadow:0 0 12px #fff3}
 #answer.show{animation:drift 2.8s ease-out forwards}@keyframes drift{from{opacity:0;transform:translate(-50%,-50%) scale(.9)}to{opacity:1;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1)}}
 #input{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);width:min(760px,calc(100% - 40px));display:flex;gap:10px;z-index:30}
-#msg{flex:1;height:50px;border:1px solid #222;border-radius:25px;background:#080808;color:#fff;padding:0 20px;font-size:16px;outline:0}
-#send{width:50px;height:50px;border:1px solid #333;border-radius:50%;background:#111;color:#fff;cursor:pointer}
-.g{
+#msg{
+  flex:1;
+  height:50px;
+  border:1px solid #ccc;
+  border-radius:25px;
+  background:#fff;
+  color:#222;
+  padding:0 20px;
+  font-size:16px;
+  outline:0;
+}
+
+#send{
+  width:50px;
+  height:50px;
+  border:1px solid #ccc;
+  border-radius:50%;
+  background:#eee;
+  color:#222;
+  cursor:pointer;
+}
   position:absolute;
   width:18px;
   height:18px;
@@ -154,30 +179,6 @@
     transform:translate(-50%,-50%) rotate(var(--r)) scale(1);
   }
 }
-  #dotBox{
-  position:absolute;
-  left:50%;
-  top:50%;
-  width:78vw;
-  height:32vh;
-  transform:translate(-50%,-50%);
-  border:2px solid #fff;
-  box-shadow:
-    0 0 3px #fff,
-    0 0 8px #fff8;
-  z-index:9;
-  pointer-events:none;
-}
-
-#dotBox::before{
-  content:"";
-  position:absolute;
-  inset:7px;
-  border:2px solid #fff;
-  box-shadow:0 0 5px #fff8;
-}
-
-#dotBox::after{
   content:"";
   position:absolute;
   left:0;
@@ -187,7 +188,19 @@
   background:#fff8;
   opacity:.35;
 }
-#status{position:absolute;left:50%;top:calc(50% + 35px);transform:translateX(-50%);font-size:11px;letter-spacing:3px;color:#555;opacity:0}
+#answer{
+  position:absolute;
+  left:50%;
+  top:50%;
+  max-width:min(650px,65vw);
+  font-size:clamp(17px,1.5vw,24px);
+  line-height:1.55;
+  color:#222;
+  opacity:0;
+  pointer-events:none;
+  z-index:8;
+  text-shadow:none;
+}
   .switch-orb{
   position:absolute;
   right:-30px;
@@ -292,13 +305,12 @@
   <p id="codeError"></p>
 </div>
   <div id="world">
-<div id="dotBox"></div>
-<div id="dot"></div><div id="status">THINKING</div><div id="answer"></div>
+<div id="dot">😊</div><div id="status">THINKING</div><div id="answer"></div>
 <form id="input"><input id="msg" placeholder="Talk to Dotty..." autocomplete="off"><button id="send">➜</button></form>
 <button id="switchButton">●</button>
 </div>
 <script>
-const w=document.getElementById('world'),dot=document.getElementById('dot'),dotBox=document.getElementById('dotBox'),msg=document.getElementById('msg'),answer=document.getElementById('answer'),status=document.getElementById('status'),switchButton=document.getElementById('switchButton')
+const w=document.getElementById('world'),dot=document.getElementById('dot'),msg=document.getElementById('msg'),answer=document.getElementById('answer'),status=document.getElementById('status'),switchButton=document.getElementById('switchButton')
 let bubbleMode=false;
 let switching=false;
 
@@ -325,14 +337,14 @@ switchButton.addEventListener('click',()=>{
     bubbleMode=targetBubble;
 
     if(bubbleMode){
-      dot.style.background='#2080ff';
-      dot.style.boxShadow='0 0 10px #2080ff,0 0 30px #2080ff,0 0 60px #2080ff66';
-      dotBox.style.display='none';
+    dot.textContent='😠';
+dot.style.background='transparent';
+dot.style.boxShadow='none';
       switchButton.style.background='#32105f';
     }else{
-      dot.style.background='#f22';
-      dot.style.boxShadow='0 0 10px #f22,0 0 30px #f22,0 0 60px #f224';
-      dotBox.style.display='block';
+     dot.textContent='😊';
+dot.style.background='transparent';
+dot.style.boxShadow='none';
       switchButton.style.background='#5b16a8';
     }
 
