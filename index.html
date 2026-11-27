@@ -3,84 +3,57 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dotty</title>
+
 <style>
-*{box-sizing:border-box}
-html,body{
-  margin:0;
-  width:100%;
-  height:100%;
-  overflow:hidden;
-  background:#fff;
-  color:#222;
-  font-family:Arial,sans-serif;
-}
-#world{
-  position:relative;
-  width:100vw;
-  height:100vh;
-  background:#fff;
-}
-#dot{
-  position:absolute;
-  left:50%;
-  top:50%;
-  font-size:30px;
-  transform:translate(-50%,-50%);
-  z-index:10;
-  background:transparent;
-  box-shadow:none;
-  width:auto;
-  height:auto;
-}
-.thinking{
-  animation:glitchPulse .18s infinite steps(2);
+* {
+  box-sizing: border-box;
 }
 
-@keyframes glitchPulse{
-  0%{
-    transform:translate(-50%,-50%) scale(1);
-  }
-  50%{
-    transform:translate(-50%,-50%) scale(1.2) rotate(-8deg);
-  }
-  100%{
-    transform:translate(-50%,-50%) scale(.9) rotate(8deg);
-  }
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: white;
+  color: #222;
+  font-family: Arial, sans-serif;
 }
-  0%{
-    transform:translate(-50%,-50%) scale(1);
-  }
 
-  20%{
-    transform:translate(calc(-50% + 2px),-50%) scale(.8);
-  }
-
-  40%{
-    transform:translate(calc(-50% - 3px),calc(-50% + 2px)) scale(1.25);
-  }
-
-  60%{
-    transform:translate(-50%,calc(-50% - 2px)) scale(.65);
-  }
-
-  80%{
-    transform:translate(calc(-50% + 3px),-50%) scale(1.1);
-  }
-
-  100%{
-    transform:translate(-50%,-50%) scale(1);
-  }
+#world {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: white;
 }
+
+#dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  font-size: 30px;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+}
+
+.thinking {
+  animation: glitchPulse .18s infinite steps(2);
+}
+
+@keyframes glitchPulse {
+  0% { transform: translate(-50%,-50%) scale(1); }
+  50% { transform: translate(-50%,-50%) scale(1.2) rotate(-8deg); }
+  100% { transform: translate(-50%,-50%) scale(.9) rotate(8deg); }
+}
+
 #answer {
   position: fixed;
   left: 50%;
-  top: 50%;
+  top: calc(50% - 100px);
   width: min(650px, 85vw);
   max-height: 60vh;
   padding: 15px;
   overflow-y: auto;
   overflow-wrap: anywhere;
-  word-break: normal;
   font-size: clamp(17px, 1.5vw, 24px);
   line-height: 1.55;
   color: #222;
@@ -88,7 +61,6 @@ html,body{
   opacity: 0;
   pointer-events: none;
   z-index: 20;
-  transform-origin: center;
 }
 
 #answer.show {
@@ -98,7 +70,7 @@ html,body{
 @keyframes drift {
   from {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(.9);
+    transform: translate(-50%,-50%) scale(.9);
   }
   to {
     opacity: 1;
@@ -108,198 +80,142 @@ html,body{
     ) scale(1);
   }
 }
-  position: fixed;
+
+#status {
+  position: absolute;
   left: 50%;
+  top: calc(50% + 45px);
+  transform: translateX(-50%);
+  opacity: 0;
+  z-index: 15;
+  font-size: 13px;
+  letter-spacing: 3px;
+}
+
+#status.on {
+  opacity: 1;
+}
+
+#input {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(760px, calc(100% - 40px));
+  display: flex;
+  gap: 10px;
+  z-index: 30;
+}
+
+#msg {
+  flex: 1;
+  height: 50px;
+  border: 1px solid #ccc;
+  border-radius: 25px;
+  background: white;
+  color: #222;
+  padding: 0 20px;
+  font-size: 16px;
+  outline: 0;
+}
+
+#send {
+  width: 50px;
+  height: 50px;
+  border: 1px solid #ccc;
+  border-radius: 50%;
+  background: #eee;
+  color: #222;
+  cursor: pointer;
+}
+
+.g {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  z-index: 11;
+  animation: go 6s ease-in-out forwards;
+  filter: blur(2px);
+}
+
+@keyframes go {
+  0% { left: var(--sx); top: var(--sy); opacity: 0; transform: scale(.4); }
+  8% { opacity: 1; }
+  75% { opacity: 1; }
+  90% { opacity: .9; }
+  100% { left: 50%; top: 50%; opacity: 0; transform: scale(1.8); }
+}
+
+.shape {
+  position: absolute;
+  width: var(--s);
+  height: var(--s);
+  background: transparent;
+  border: 2px solid var(--c);
+  box-shadow: 0 0 4px var(--c), 0 0 12px var(--c);
+  animation: fly var(--d) ease-out forwards;
+}
+
+.circle { border-radius: 50%; }
+.square { border-radius: 0; }
+.triangle { clip-path: polygon(50% 0%,100% 100%,0% 100%); }
+
+.star {
+  clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 95%,50% 72%,21% 95%,32% 57%,2% 35%,39% 35%);
+}
+
+.hexagon {
+  clip-path: polygon(25% 0%,75% 0%,100% 50%,75% 100%,25% 100%,0% 50%);
+}
+
+@keyframes fly {
+  0% { opacity: 0; transform: translate(-50%,-50%) scale(.1); }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% {
+    left: var(--tx);
+    top: var(--ty);
+    opacity: 0;
+    transform: translate(-50%,-50%) rotate(var(--r)) scale(1);
+  }
+}
+
+.switch-orb {
+  position: absolute;
+  right: -30px;
   top: 50%;
-  transform: translate(-50%, -50%);
-  width: min(650px, 85vw);
-  max-height: 70vh;
-  overflow-wrap: anywhere;
-  word-break: normal;
-  text-align: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  transform: translateY(-50%);
   z-index: 20;
-  padding: 15px;
-}
-#input{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);width:min(760px,calc(100% - 40px));display:flex;gap:10px;z-index:30}
-#msg{
-  flex:1;
-  height:50px;
-  border:1px solid #ccc;
-  border-radius:25px;
-  background:#fff;
-  color:#222;
-  padding:0 20px;
-  font-size:16px;
-  outline:0;
+  animation: eatDot 2.8s ease-in-out forwards;
 }
 
-#send{
-  width:50px;
-  height:50px;
-  border:1px solid #ccc;
-  border-radius:50%;
-  background:#eee;
-  color:#222;
-  cursor:pointer;
-}
-  position:absolute;
-  width:18px;
-  height:18px;
-  border-radius:50%;
-  z-index:11;
-  animation:go 6s ease-in-out forwards;
-  filter:blur(2px);
-}
-@keyframes go{
-  0%{left:var(--sx);top:var(--sy);opacity:0;transform:scale(.4)}
-  8%{opacity:1}
-  75%{opacity:1}
-  90%{opacity:.9}
-  100%{left:50%;top:50%;opacity:0;transform:scale(1.8)}
-}
-.shape{
-  position:absolute;
-  width:var(--s);
-  height:var(--s);
-  background:transparent;
-  border:2px solid var(--c);
-  box-shadow:0 0 4px var(--c),0 0 12px var(--c);
-  animation:fly var(--d) ease-out forwards;
+@keyframes eatDot {
+  0% { right: -30px; transform: translateY(-50%) scale(.7); opacity: 0; }
+  15% { opacity: 1; }
+  70% { right: 50%; transform: translate(50%,-50%) scale(1); }
+  100% { right: 50%; transform: translate(50%,-50%) scale(3); opacity: 0; }
 }
 
-.circle{
-  border-radius:50%;
+#switchButton {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  border: 1px solid #b44cff;
+  background: #5b16a8;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+  z-index: 50;
+  box-shadow: 0 0 10px #b44cff, 0 0 30px #8a2be2, 0 0 55px #8a2be288;
 }
 
-.square{
-  border-radius:0;
-}
-
-.triangle{
-  clip-path:polygon(50% 0%,100% 100%,0% 100%);
-}
-
-.star{
-  clip-path:polygon(
-    50% 0%,
-    61% 35%,
-    98% 35%,
-    68% 57%,
-    79% 95%,
-    50% 72%,
-    21% 95%,
-    32% 57%,
-    2% 35%,
-    39% 35%
-  );
-}
-
-.hexagon{
-  clip-path:polygon(
-    25% 0%,
-    75% 0%,
-    100% 50%,
-    75% 100%,
-    25% 100%,
-    0% 50%
-  );
-}
-
-@keyframes fly{
-  0%{
-    opacity:0;
-    transform:translate(-50%,-50%) scale(.1);
-  }
-
-  15%{
-    opacity:1;
-  }
-
-  85%{
-    opacity:1;
-  }
-
-  100%{
-    left:var(--tx);
-    top:var(--ty);
-    opacity:0;
-    transform:translate(-50%,-50%) rotate(var(--r)) scale(1);
-  }
-}
-  content:"";
-  position:absolute;
-  left:0;
-  right:0;
-  top:50%;
-  height:1px;
-  background:#fff8;
-  opacity:.35;
-}
-#answer{
-  position:absolute;
-  left:50%;
-  top:50%;
-  max-width:min(650px,65vw);
-  font-size:clamp(17px,1.5vw,24px);
-  line-height:1.55;
-  color:#222;
-  opacity:0;
-  pointer-events:none;
-  z-index:8;
-  text-shadow:none;
-  text-align:center;
-transform-origin:center;
-}
-  .switch-orb{
-  position:absolute;
-  right:-30px;
-  top:50%;
-  width:18px;
-  height:18px;
-  border-radius:50%;
-  transform:translateY(-50%);
-  z-index:20;
-  animation:eatDot 2.8s ease-in-out forwards;
-}
-
-@keyframes eatDot{
-  0%{
-    right:-30px;
-    transform:translateY(-50%) scale(.7);
-    opacity:0;
-  }
-
-  15%{
-    opacity:1;
-  }
-
-  70%{
-    right:50%;
-    transform:translate(50%,-50%) scale(1);
-  }
-
-  100%{
-    right:50%;
-    transform:translate(50%,-50%) scale(3);
-    opacity:0;
-  }
-}
-  #switchButton{
-  position:fixed;
-  right:25px;
-  bottom:25px;
-  width:55px;
-  height:55px;
-  border-radius:50%;
-  border:1px solid #b44cff;
-  background:#5b16a8;
-  color:#fff;
-  font-size:22px;
-  cursor:pointer;
-  z-index:50;
-  box-shadow:0 0 10px #b44cff,0 0 30px #8a2be2,0 0 55px #8a2be288;
-}
-#status.on{opacity:1}
 #lockScreen {
   position: fixed;
   inset: 0;
@@ -311,7 +227,6 @@ transform-origin:center;
   justify-content: center;
   gap: 14px;
   z-index: 9999;
-  font-family: Arial, sans-serif;
 }
 
 #lockScreen h1 {
@@ -326,7 +241,6 @@ transform-origin:center;
   border: 1px solid #aaa;
   border-radius: 8px;
   font-size: 16px;
-  outline: none;
 }
 
 #codeButton {
@@ -337,7 +251,6 @@ transform-origin:center;
   background: #111;
   color: white;
   cursor: pointer;
-  font-size: 15px;
 }
 
 #codeError {
@@ -346,6 +259,7 @@ transform-origin:center;
   min-height: 18px;
 }
 </style>
+
 </head>
 <body><div id="lockScreen">
   <h1>Code Needed</h1>
