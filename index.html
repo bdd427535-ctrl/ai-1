@@ -200,6 +200,8 @@ html,body{
   pointer-events:none;
   z-index:8;
   text-shadow:none;
+  text-align:center;
+transform-origin:center;
 }
   .switch-orb{
   position:absolute;
@@ -408,9 +410,11 @@ function shapes(){
 }
 function show(text){
   answer.textContent=text;
-  answer.style.setProperty('--x',Math.random()*220-110+'px');
-  answer.style.setProperty('--y',Math.random()*180-90+'px');
-  answer.className='show';
+answer.style.left='50%';
+answer.style.top='calc(50% - 65px)';
+answer.style.setProperty('--x','0px');
+answer.style.setProperty('--y','-25px');
+answer.className='show';
 
   setTimeout(()=>{
     speechSynthesis.cancel();
